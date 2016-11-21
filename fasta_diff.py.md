@@ -1,41 +1,39 @@
-The programs can be run separately or piped together so that the intermediate match.tsv file isn’t saved to disk, multiple gff files can be given to update_gff.py
+## fasta_diff.py
+  
+Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm:  
+Stage 1: Find 100% matches  
+Stage 2: Find 100% substrings, where the full length of a new sequence can be found as a substring of a old sequence  
+Stage 3: Find cases where part of the sequence was converted into Ns  
 
-##Example1:
-·         fasta_diff.py old.fa new.fa > match.tsv
+*The programs can be run separately or piped together so that the intermediate match.tsv file isn’t saved to disk*   
 
-·         update_gff.py –a match.tsv a.gff b.gff c.gff
+## Usage:  
+        $ fasta_diff.py old.fa new.fa > match.tsv
 
-##Example2:
-·         fasta_diff.py old.fa new.fa | update_gff.py a.gff b.gff c.gff
+## Example progress output:
+    gmod-dev$ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv
+>INFO     Reading alignment data from: <stdin>...  
+>INFO     Reading old FASTA file (/app/data/other_species/diacit/diaci1.1/diaci1.1.fa)...  
+>INFO       Unique sequences: 163023  
+>INFO     Reading new FASTA file   >(/app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa)...  
+>INFO       Unique sequences: 161988  
+>INFO     Stage 1 - match_identical_sequence:  
+>INFO       Matched sequences: 160938 (New : 160938)  
+>INFO       Unmatched sequences in old FASTA: 2085  
+>INFO       Unmatched sequences in new FASTA: 1050  
+>INFO     Stage 2 - match_truncated_sequence:  
+>INFO       Matched sequences: 161233 (New : 295)  
+>INFO       Unmatched sequences in old FASTA: 1790  
+>INFO       Unmatched sequences in new FASTA: 755  
+>INFO     Stage 3 - match_split_subsequence:  
+>INFO       Matched sequences: 161988 (New : 755)  
+>INFO       Unmatched sequences in old FASTA: 1035  
+>INFO       Unmatched sequences in new FASTA: 0  
 
-##Example progress output:
-gmod-dev$ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa | update_gff.py maker.gff snap_masked.gff
-INFO     Reading alignment data from: <stdin>...
-INFO     Reading old FASTA file (/app/data/other_species/diacit/diaci1.1/diaci1.1.fa)...
-INFO       Unique sequences: 163023
-INFO     Reading new FASTA file (/app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa)...
-INFO       Unique sequences: 161988
-INFO     Stage 1 - match_identical_sequence:
-INFO       Matched sequences: 160938 (New : 160938)
-INFO       Unmatched sequences in old FASTA: 2085
-INFO       Unmatched sequences in new FASTA: 1050
-INFO     Stage 2 - match_truncated_sequence:
-INFO       Matched sequences: 161233 (New : 295)
-INFO       Unmatched sequences in old FASTA: 1790
-INFO       Unmatched sequences in new FASTA: 755
-INFO     Stage 3 - match_split_subsequence:
-INFO       Matched sequences: 161988 (New : 755)
-INFO       Unmatched sequences in old FASTA: 1035
-INFO       Unmatched sequences in new FASTA: 0
-INFO       Alignments read: 165618
-INFO     Processing GFF3 file: maker.gff...
-INFO       Total feature count: 227781
-INFO       Updated feature count: 227252
-INFO       Removed feature count: 529
-INFO     Processing GFF3 file: snap_masked.gff...
-INFO       Total feature count: 167727
-INFO       Updated feature count: 167433
-INFO       Removed feature count: 294
+## Example output file(match.tsv)  
+Outputs the 6 columns as tab-separated values: old_id, old_start, old_end, new_id, new_start, new_end  
+
+
 
 ##Running the program with –h prints the following help:
 gmod-dev$ fasta_diff.py -h
