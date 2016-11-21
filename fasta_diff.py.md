@@ -11,33 +11,39 @@ Stage 3: Find cases where part of the sequence was converted into Ns
         $ fasta_diff.py old.fa new.fa > match.tsv
 
 ## Example progress output:
-    gmod-dev$ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv
->INFO     Reading alignment data from: <stdin>...  
->INFO     Reading old FASTA file (/app/data/other_species/diacit/diaci1.1/diaci1.1.fa)...  
->INFO       Unique sequences: 163023  
->INFO     Reading new FASTA file   >(/app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa)...  
->INFO       Unique sequences: 161988  
->INFO     Stage 1 - match_identical_sequence:  
->INFO       Matched sequences: 160938 (New : 160938)  
->INFO       Unmatched sequences in old FASTA: 2085  
->INFO       Unmatched sequences in new FASTA: 1050  
->INFO     Stage 2 - match_truncated_sequence:  
->INFO       Matched sequences: 161233 (New : 295)  
->INFO       Unmatched sequences in old FASTA: 1790  
->INFO       Unmatched sequences in new FASTA: 755  
->INFO     Stage 3 - match_split_subsequence:  
->INFO       Matched sequences: 161988 (New : 755)  
->INFO       Unmatched sequences in old FASTA: 1035  
->INFO       Unmatched sequences in new FASTA: 0  
+    gmod-dev$ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv  
+>  INFO     Reading alignment data from: <stdin>...  
+>  INFO     Reading old FASTA file (/app/data/other_species/diacit/diaci1.1/diaci1.1.fa)...  
+>  INFO       Unique sequences: 163023  
+>  INFO     Reading new FASTA file   
+>  (/app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa)...  
+>  INFO       Unique sequences: 161988  
+>  INFO     Stage 1 - match_identical_sequence:  
+>  INFO       Matched sequences: 160938 (New : 160938)  
+>  INFO       Unmatched sequences in old FASTA: 2085  
+>  INFO       Unmatched sequences in new FASTA: 1050  
+>  INFO     Stage 2 - match_truncated_sequence:  
+>  INFO       Matched sequences: 161233 (New : 295)  
+>  INFO       Unmatched sequences in old FASTA: 1790  
+>  INFO       Unmatched sequences in new FASTA: 755  
+>  INFO     Stage 3 - match_split_subsequence:  
+>  INFO       Matched sequences: 161988 (New : 755)  
+>  INFO       Unmatched sequences in old FASTA: 1035  
+>  INFO       Unmatched sequences in new FASTA: 0  
 
 ## Example output file(match.tsv)  
 Outputs the 6 columns as tab-separated values: old_id, old_start, old_end, new_id, new_start, new_end  
 
+>  Scaffold1       0       3368518 KK245166.1      0       3368518  
+>  Scaffold4139    2368    8532    JHOM01041610.1  0       6164  
+>  Scaffold1688    0       390     KK246853.1      0       390  
+>  Scaffold1688    2775    4110    KK246853.1      2775    4110  
+>  Scaffold1688    4670    5814    KK246853.1      4670    5814  
 
-
+  
 ##Running the program with –h prints the following help:
-gmod-dev$ fasta_diff.py -h
-usage: fasta_diff.py [-h] [-o [OUT]] [-d] old_fasta new_fasta
+    gmod-dev$ fasta_diff.py -h
+>  usage: fasta_diff.py [-h] [-o [OUT]] [-d] old_fasta new_fasta
 
 ##Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm:
 Stage 1: Find 100% matches
