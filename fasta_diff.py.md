@@ -11,7 +11,7 @@ Stage 3: Find cases where part of the sequence was converted into Ns
         $ fasta_diff.py old.fa new.fa > match.tsv
 
 ## Example progress output:
-    gmod-dev$ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv  
+    `gmod-dev$ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv`  
 >  INFO     Reading alignment data from: <stdin>...  
 >  INFO     Reading old FASTA file (/app/data/other_species/diacit/diaci1.1/diaci1.1.fa)...  
 >  INFO       Unique sequences: 163023  
@@ -33,12 +33,13 @@ Stage 3: Find cases where part of the sequence was converted into Ns
 
 ## Example output file(match.tsv)  
 Outputs the 6 columns as tab-separated values: old_id, old_start, old_end, new_id, new_start, new_end  
-
->  Scaffold1       0       3368518 KK245166.1      0       3368518  
->  Scaffold4139    2368    8532    JHOM01041610.1  0       6164  
->  Scaffold1688    0       390     KK246853.1      0       390  
->  Scaffold1688    2775    4110    KK246853.1      2775    4110  
->  Scaffold1688    4670    5814    KK246853.1      4670    5814  
+old_id | old_start | old_end | new_id | new_start | new_end  
+--- | --- | --- | --- | --- | --- 
+  Scaffold1 | 0 | 3368518 | KK245166.1 | 0 | 3368518  
+  Scaffold4139 | 2368 | 8532 | JHOM01041610.1 | 0 | 6164  
+  Scaffold1688 | 0 | 390 | KK246853.1 | 0 | 390  
+  Scaffold1688 | 2775 | 4110 | KK246853.1 | 2775 | 4110  
+  Scaffold1688 | 4670 | 5814 |  KK246853.1 | 4670 | 5814  
 
   
 ##Running the program with –h prints the following help:
