@@ -25,10 +25,12 @@ Use the output match.tsv from fasta_diff.py to convert coordinates and IDs in BA
 
      python bam_update.py -a match.tsv input_sorted.bam  
 
-## Example output INFO
+### Example output INFO
+    INFO       Reading alignment data from: /home/data/athros/working_directory/conversion_commands/match.tsv...  
+    INFO       Alignments: 522  
+    INFO       Processing bam file: /home/data/athros/original
 
-
-## Output files:
+### Output files:
     1. [user file name]_updated.bam
     2. [user file name]_removed.bam
 
@@ -73,9 +75,11 @@ XF | Support from forward/reverse alignment | ignore
 XE | Number of supporting seeds | ignore
 
 ###Coordinates and IDs convertion
-The coordinates and IDs are converted by the following algorithm
-*new sequence are 100% matches with old sequence
-    - Information in match.tsv
+The coordinates and IDs are converted by the following algorithm  
+  
+*CASE1:
+new sequence are 100% matches with old sequence  
+    - Information in match.tsv  
     
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
