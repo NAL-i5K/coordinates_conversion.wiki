@@ -26,9 +26,16 @@ Use the output match.tsv from fasta_diff.py to convert coordinates and IDs in BA
      python bam_update.py -a match.tsv input_sorted.bam  
 
 ### Example output INFO
-    INFO       Reading alignment data from: /home/data/athros/working_directory/conversion_commands/match.tsv...  
-    INFO       Alignments: 522  
-    INFO       Processing bam file: /home/data/athros/original
+    (Bam_update_venv) [dytk@CentOS7 bin]$ python bam_update.py -a /home/data/athros/working_directory/conversion_commands/match.tsv /home/data/athros/original_coords/scaffold/analyses/user_contributed_data/Aros_ID06.bam
+    INFO       Reading alignment data from: /home/data/athros/working_directory/conversion_commands/match.tsv...   
+    INFO       Alignments: 522
+    INFO       Processing bam file: /home/data/athros/original_coords/scaffold/analyses/user_contributed_data/Aros_ID06.bam...
+    INFO       Update tag SN and LN....
+    INFO       Program record identifier TopHat
+    INFO       Standard meaning tag: CC:Z, CP:i will be updated...
+    INFO       Updated Alignments: 13483587
+    INFO       Removed Alignments: 0
+
 
 ### Output files:
     1. [user file name]_updated.bam
@@ -77,15 +84,21 @@ XE | Number of supporting seeds | ignore
 ###Coordinates and IDs convertion
 The coordinates and IDs are converted by the following algorithm  
   
-*CASE1:
+**CASE1:**  
 new sequence are 100% matches with old sequence  
     - Information in match.tsv  
     
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
-Scaffold748 | 0 | 129757 | KK245913.1 | 0 | 129757
+Scaffold1 | 0 | 2968087 | NW_012161901.1 | 0 | 2968087  
+  
+*original BAM file  
+  
+    HWI-ST580:259:D191TACXX:6:2212:12148:97597      147     NW_012161901.1  47512   3       101M    =       47314   -299    TTTCTCCCAATGTATCCGGTTATTTGACCTCCGAGGGAGTGACCTATGACGTGGAGGGTCGTTGAATCCAGGGAAATTTCTACCATTCGGTTTAAAAGACC   #####A>33DCA>999DDCC@;55A95?B=ADFFFHHHGHHDHIIHGF@GFGGGCIGHGFJJIJFIIIHHIJJJJIHIHEFAJJJJJIHHHHHFFFFFBCB   AS:i:0  XN:i:0  XM:i:0  XO:i:0  XG:i:0  NM:i:0  MD:Z:101        YT:Z:UU NH:i:2  CC:A:=  CP:i:47512      HI:i:0
 
-    - alignment in BAM file has next read information
+*updated file  
+HWI-ST580:259:D191TACXX:6:2212:12148:97597      99      Scaffold1       47314   3       1M168N100M      =       47512   299     CCGGTGATTCTCGGTATCGTGAAATTGACGTTTCTCCCAATGTATCCGGTTATTTGACCTCCGAGGGAGTGACCTATGACGTGGAGGGTCGTTGAATCCAG   CCCFFFFFHHHHHJGHIJIGHIJJJJJJIJHIJJJJJJJJJJJJJJJJJIJJIJJJJJIIJIJHHFD>B5=CCDDDCCCDD?BDDDDD0>@@>CDDDDDD@   AS:i:0  XN:i:0  XM:i:0  XO:i:0  XG:i:0  NM:i:0  MD:Z:101        YT:Z:UU XS:A:-  NH:i:2  CC:Z:=  CP:i:47482      HI:i:0
+  - alignment in BAM file has next read information
 original BAM file:  
 
 1. new sequence is a 100% matches substring of the old sequence  
@@ -114,4 +127,3 @@ Scaffold1688 | 2775 | 4110 | KK246853.1 | 2775 | 4110
 Scaffold1688 | 4670 | 5814 | KK246853.1 | 4670 | 5814
 Scaffold1688 | 8337 | 8871 | KK246853.1 | 8337 | 8871
 Scaffold1688 | 10333 | 11477 | KK246853.1 | 10333 | 11477
-
