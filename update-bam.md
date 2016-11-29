@@ -33,8 +33,46 @@ Use the output match.tsv from fasta_diff.py to convert coordinates and IDs in BA
     2. [user file name]_removed.bam
 
 ## Introduction
-In version 1.1, we will convert all the coordinates, IDs and some SAM attributes in BAM file.
-  
+convert all the coordinates, IDs and some SAM attributes in BAM file.
+### SAM attributes
+####  Standard meaning tag
+tag | description | state 
+--- | --- | --- 
+CC:Z | reference name of the next hit; “=” for the same chromosome(e.g. CC:Z:= ,CC:Z:Scaffold6) | CC:Z:= will become CC:A:= and the reference name of the next hit will be converted to new_id
+CP:i | leftmost coordinate of the next hit (e.g. CP:i:129991) | The coordinate will be converted.
+*If next hit not find in the bam file, then this alignment will be removed*
+####TopHat
+tag | description | state 
+--- | --- | --- 
+XG:i | the number of gap extensions, for both read and reference gaps, in the alignment. | ignore
+XM:i | the number of mismatches in the alignment | ignore
+XN:i | the number of ambiguous bases in the reference covering this alignment | ignore
+XO:i | the number of gap opens, for both read and reference gaps, in the alignment. | ignore
+XS:Z | if either fr-firststrand or fr-second strand is specified, every read alignment will have an XS attribute tag as explained below.  (e.g. XS:A:+, XS:A:-) | ignore
+####Bowtie
+tag | description | state 
+--- | --- | --- 
+XA:i:<N> | Aligned read belongs to stratum. | ignore
+####STAR
+tag | description | state 
+--- | --- | --- 
+jI:B:I,Start1,End1,Start2,End2,… | Start and End of introns for all junctions (1-based) | Need to update! Currently, If detect this tag in the bam file, will just show warning messages.  
+####BWA
+tag | description | state 
+--- | --- | --- 
+XA | Alternative hits; format: (chr,pos,CIGAR,NM;)* | Need to update! Currently, If detect this tag in the bam file, will just show warning messages.
+X0 | Number of best hits | ignore
+X1 | Number of suboptimal hits found by BWA | ignore
+XN | Number of ambiguous bases in the referenece | ignore
+XM | Number of mismatches in the alignment | ignore
+XO | Number of gap opens | ignore
+XG | Number of gap extentions | ignore
+XT | Type: Unique/Repeat/N/Mate-sw | ignore
+XS | Suboptimal alignment score | ignore
+XF | Support from forward/reverse alignment | ignore
+XE | Number of supporting seeds | ignore
+
+###Coordinates and IDs convertion
 The coordinates and IDs are converted by the following algorithm
 *new sequence are 100% matches with old sequence
     - Information in match.tsv
