@@ -82,12 +82,19 @@ XF | Support from forward/reverse alignment | ignore
 XE | Number of supporting seeds | ignore
 
 ###Coordinates and IDs convertion
-The coordinates and IDs are converted by the following algorithm  
+The coordinates are converted by the following algorithm  
   
 *BAM_new_start = BAM_old_start - match_old_start + match_new_start  
 *BAM_old_end = BAM_old_end - match_old_start + match_new_start  
   
-*If BAM_old_start and BAM_old_end beyond match_old_start and match_old_end, this alignment will be removed.*
+In the following situation, the  alignment will be removed.  
+
+*IBAM_old_start and BAM_old_end beyond the range from match_old_start to match_old_end   
+*Reference sequence name not find in the match.tsv  
+*Reference name of the mate/next read not find in the BAM file  
+*Position of the mate/next read beyond the range from match_old_start to match_old_end  
+
+###Result examples  
 **CASE1:**  
 new sequence are 100% matches with old sequence  
     - Information in match.tsv  
@@ -104,14 +111,8 @@ Scaffold1 | 0 | 2968087 | NW_012161901.1 | 0 | 2968087
   
     HWI-ST580:259:D191TACXX:6:2212:12148:97597      147     NW_012161901.1  47512   3       101M    =       47314   -299    TTTCTCCCAATGTATCCGGTTATTTGACCTCCGAGGGAGTGACCTATGACGTGGAGGGTCGTTGAATCCAGGGAAATTTCTACCATTCGGTTTAAAAGACC   #####A>33DCA>999DDCC@;55A95?B=ADFFFHHHGHHDHIIHGF@GFGGGCIGHGFJJIJFIIIHHIJJJJIHIHEFAJJJJJIHHHHHFFFFFBCB   AS:i:0  XN:i:0  XM:i:0  XO:i:0  XG:i:0  NM:i:0  MD:Z:101        YT:Z:UU NH:i:2  CC:A:=  CP:i:47512      HI:i:0
 
-
-
-
-
-  - alignment in BAM file has next read information
-original BAM file:  
-
-1. new sequence is a 100% matches substring of the old sequence  
+**CASE2:**  
+new sequence is a 100% matches substring of the old sequence  
 
 * Information in match.tsv  
   
@@ -121,22 +122,26 @@ Scaffold4139 | 2368 | 8532 | JHOM01041610.1 | 0 | 6164
 
 * original bam file  
   
+     CCRI0219:155:C2LNBACXX:1:2210:11347:56234       137     Scaffold4139    3375    50      49M     *       0       0       GGTGATCGGCCACACTGGGACTGAGACACGGCCCAGACTCCTACGGGAG       IJ2CFHGIIIJJDIIIIIIDHIIEIJIGIIJGGIHHE?;BEECCBCD;@       MD:Z:1A5A41     RG:Z:RG1        XG:i:0  NH:i:1  NM:i:2  XM:i:2  XN:i:0  XO:i:0  AS:i:-12        YT:Z:UU
 
-
-* updated bam file   
-    CCRI0219:155:C2LNBACXX:1:2210:11347:56234       137     Scaffold4139    3375    50      49M     *       0       0       GGTGATCGGCCACACTGGGACTGAGACACGGCCCAGACTCCTACGGGAG       IJ2CFHGIIIJJDIIIIIIDHIIEIJIGIIJGGIHHE?;BEECCBCD;@       MD:Z:1A5A41     RG:Z:RG1        XG:i:0  NH:i:1  NM:i:2  XM:i:2  XN:i:0  XO:i:0  AS:i:-12        YT:Z:UU
-    CCRI0219:155:C2LNBACXX:2:2309:8226:67769        83      Scaffold4139    3387    50      87M     =       3341    -133    CACTGGGACTGAGACACGGCCCAGACTCCTACGGGAGGCAGCAGTGGGGAATATTGGACAATGGGCGAAAGCCTGATCCAGCAATGC CA@CDDDDDEDDDDB<DDBDDDCACDDDDBADDDEDEDEFECFFHHGHJJIHEIHIHEJJJIJIIGJIJJIGIIIIIJJJIIJJJIJ MD:Z:67C14C4    RG:Z:RG1        XG:i:0  NH:i:1  NM:i:2  XM:i:2  XN:i:0  XO:i:0  AS:i:-12        YT:Z:UU
-    
-    
-
-
-
-
-
+* updated bam file  
+   
+    CCRI0219:155:C2LNBACXX:1:2210:11347:56234       137     JHOM01041610.1  1007    50      49M     *       0       0       GGTGATCGGCCACACTGGGACTGAGACACGGCCCAGACTCCTACGGGAG       IJ2CFHGIIIJJDIIIIIIDHIIEIJIGIIJGGIHHE?;BEECCBCD;@       MD:Z:1A5A41     RG:Z:RG1        XG:i:0  NH:i:1  NM:i:2  XM:i:2  XN:i:0  XO:i:0  AS:i:-12        YT:Z:UU
+       
+**CASE3:** 
+  
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
 Scaffold1688 | 0 | 390 | KK246853.1 | 0 | 390
 Scaffold1688 | 2775 | 4110 | KK246853.1 | 2775 | 4110
 Scaffold1688 | 4670 | 5814 | KK246853.1 | 4670 | 5814
 Scaffold1688 | 8337 | 8871 | KK246853.1 | 8337 | 8871
-Scaffold1688 | 10333 | 11477 | KK246853.1 | 10333 | 11477
+Scaffold1688 | 10333 | 11477 | KK246853.1 | 10333 | 11477  
+
+* original bam file  
+  
+    CCRI0219:155:C2LNBACXX:2:1302:21100:79098       163     Scaffold1688    4       50      45M     =       88      151     CTGCAGCAAATCGTACCGATATCCGCATCAGGTCTCCAAGGTGAA   EFGF+<CGIJJGE<ABFBEGEHFF==D<FCFFFCFFGCGI;.@;A   MD:Z:45 RG:Z:RG1        XG:i:0  NH:i:1  NM:i:0  XM:i:0  XN:i:0  XO:i:0  AS:i:0  YT:Z:UU
+
+* updated bam file  
+  
+    CCRI0219:155:C2LNBACXX:2:1302:21100:79098       163     KK246853.1      4       50      45M     =       88      151     CTGCAGCAAATCGTACCGATATCCGCATCAGGTCTCCAAGGTGAA   EFGF+<CGIJJGE<ABFBEGEHFF==D<FCFFFCFFGCGI;.@;A   MD:Z:45 RG:Z:RG1        XG:i:0  NH:i:1  NM:i:0  XM:i:0  XN:i:0  XO:i:0  AS:i:0  YT:Z:UU
