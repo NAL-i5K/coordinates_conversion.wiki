@@ -1,48 +1,32 @@
-## Requirement:
-* Install Python 2.7
-* Install Python [pysam] (http://pysam.readthedocs.io/en/latest/api.html) module  
-`sudo pip pysam`
-
-## Testing enviroment:
-* Python 2.7
-* Python pysam module (0.9.1.4) installation
-* [samtools](http://samtools.sourceforge.net/) (1.3.1)
-* htslib (1.3.1)
-
-## Input preparation:
-* match.tsv: the output from fasta_diff.py [wiki](https://github.com/NAL-i5K/coordinates_conversion/wiki/fasta_diff.py)
-* Bam file: the Bam file you want to update  
-
-*Before start process BAM file, you should sort and build index first!*  
-###sorting BAM file  
-    samtools sort input.bam input_sorted.bam
-###build index  
-    samtools index input_sorted.bam
-
-
-## Quick Start
-Use the output match.tsv from fasta_diff.py to convert coordinates and IDs in BAM file  
-
-     python bam_update.py -a match.tsv input_sorted.bam  
-
-### Example output INFO
-    (Bam_update_venv) [dytk@CentOS7 bin]$ python bam_update.py -a /home/data/athros/working_directory/conversion_commands/match.tsv /home/data/athros/original_coords/scaffold/analyses/user_contributed_data/Aros_ID06.bam
-    INFO       Reading alignment data from: /home/data/athros/working_directory/conversion_commands/match.tsv...   
-    INFO       Alignments: 522
-    INFO       Processing bam file: /home/data/athros/original_coords/scaffold/analyses/user_contributed_data/Aros_ID06.bam...
-    INFO       Update tag SN and LN....
-    INFO       Program record identifier TopHat
-    INFO       Standard meaning tag: CC:Z, CP:i will be updated...
-    INFO       Updated Alignments: 13483587
-    INFO       Removed Alignments: 0
-
-
-### Output files:
-    1. [user file name]_updated.bam
-    2. [user file name]_removed.bam
-
 ## Introduction
 convert all the coordinates, IDs and some SAM attributes in BAM file.
+  
+The coordinates are converted by the following algorithm    
+* BAM_new_start = BAM_old_start - match_old_start + match_new_start  
+* BAM_old_end = BAM_old_end - match_old_start + match_new_start  
+  
+In the following situation, the  alignment will be removed.  
+* IBAM_old_start and BAM_old_end beyond the range from match_old_start to match_old_end   
+* Reference sequence name not find in the match.tsv  
+* Reference name of the mate/next read not find in the BAM file  
+* Position of the mate/next read beyond the range from match_old_start to match_old_end  
+  
+### BAM format  
+Col | Field | Type | Brief description | state
+--- | --- | --- | --- | --- | 
+1 | QNAME | String | Query template NAME | remain the same
+2 | FLAG | Int | bitwise FLAG | remain the same
+3 | RNAME | String | Reference sequence NAME | updated
+4 | POS | Int | 1-based leftmost mapping POSition | updated
+5 | MAPQ | Int | MAPping Quality | remain the same
+6 | CIGAR | String | CIGAR string | remain the same
+7 | RNEXT | String | Ref. name of the mate/next read | updated
+8 | PNEXT | Int | Position of the mate/next read | updated
+9 | TLEN | Int | observed Template LENgth | remain the same
+10 | SEQ | String | segment SEQuence | remain the same
+11 | QUAL | String | ASCII of Phred-scaled base QUALity+33 | remain the same
+12 | TAGs | String | optional fields on a SAM/BAM Alignment | updated partially
+
 ### SAM attributes
 ####  Standard meaning tag
 tag | description | state 
@@ -81,18 +65,48 @@ XS | Suboptimal alignment score | ignore
 XF | Support from forward/reverse alignment | ignore
 XE | Number of supporting seeds | ignore
 
-###Coordinates and IDs convertion
-The coordinates are converted by the following algorithm  
-  
-*BAM_new_start = BAM_old_start - match_old_start + match_new_start  
-*BAM_old_end = BAM_old_end - match_old_start + match_new_start  
-  
-In the following situation, the  alignment will be removed.  
+##Quick start
+### Requirement:
+* [samtools](http://samtools.sourceforge.net/)
+* Install Python 2.7
+* Install Python [pysam] (http://pysam.readthedocs.io/en/latest/api.html) module  
+`sudo pip pysam`
 
-*IBAM_old_start and BAM_old_end beyond the range from match_old_start to match_old_end   
-*Reference sequence name not find in the match.tsv  
-*Reference name of the mate/next read not find in the BAM file  
-*Position of the mate/next read beyond the range from match_old_start to match_old_end  
+### Testing enviroment:
+* Python 2.7
+* Python pysam module (0.9.1.4) installation
+* samtools (1.3.1)
+* htslib (1.3.1)
+      
+### Input preparation:
+* match.tsv: the output from fasta_diff.py [wiki](https://github.com/NAL-i5K/coordinates_conversion/wiki/fasta_diff.py)
+* Bam file: the Bam file you want to update  
+
+*Before start process BAM file, you should sort and build index first!*  
+###sorting BAM file (optional) 
+    samtools sort input.bam -o input_sorted.bam
+###build index  
+    samtools index input_sorted.bam
+
+
+### Usage:
+     python bam_update.py -a match.tsv input_sorted.bam  
+  
+### Example output INFO
+    (Bam_update_venv) [dytk@CentOS7 bin]$ python bam_update.py -a /home/data/athros/working_directory/conversion_commands/match.tsv /home/data/athros/original_coords/scaffold/analyses/user_contributed_data/Aros_ID06.bam
+    INFO       Reading alignment data from: /home/data/athros/working_directory/conversion_commands/match.tsv...   
+    INFO       Alignments: 522
+    INFO       Processing bam file: /home/data/athros/original_coords/scaffold/analyses/user_contributed_data/Aros_ID06.bam...
+    INFO       Update tag SN and LN....
+    INFO       Program record identifier TopHat
+    INFO       Standard meaning tag: CC:Z, CP:i will be updated...
+    INFO       Updated Alignments: 13483587
+    INFO       Removed Alignments: 0
+
+
+### Output files:
+    1. [user file name]_updated.bam
+    2. [user file name]_removed.bam
 
 ###Result examples  
 **CASE1:**  
