@@ -111,6 +111,25 @@ XE | Number of supporting seeds | ignore
 ###Result examples  
 **Header**  
 *Information in match.tsv  
+  
+old_id | old_start | old_end | new_id | new_start | new_end
+--- | --- | --- | --- | --- | ---
+Scaffold4138 | 0 | 2575 | KK249217.1 | 0 | 2575
+Scaffold4139 | 2368 | 8532 | JHOM01041610.1 | 0 | 6164
+Scaffold4140 | 0 | 3969 | KK249218.1 | 0 | 3969
+  
+*original BAM file  
+  
+    @SQ     SN:Scaffold4138 LN:2575 M5:2751c1c9b4731aae8db1e3f6aacb15d9     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
+    @SQ     SN:Scaffold4139 LN:8532 M5:7c68096a6cbc2e46796e5a77f388e9dc     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
+    @SQ     SN:Scaffold4140 LN:3969 M5:cf561bf80cef4ef9cde815c3aefec06c     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
+  
+*updated bam file  
+  
+    @SQ     SN:KK249217.1   LN:2575 M5:2751c1c9b4731aae8db1e3f6aacb15d9     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
+    @SQ     SN:JHOM01041610.1       LN:6164 M5:7c68096a6cbc2e46796e5a77f388e9dc     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
+    @SQ     SN:KK249218.1   LN:3969 M5:cf561bf80cef4ef9cde815c3aefec06c     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
+  
 
 **CASE1:**  
 new sequence are 100% matches with old sequence  
