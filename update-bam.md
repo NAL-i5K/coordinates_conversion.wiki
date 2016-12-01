@@ -109,6 +109,9 @@ XE | Number of supporting seeds | ignore
     2. [user file name]_removed.bam
 
 ###Result examples  
+**Header**  
+*Information in match.tsv  
+
 **CASE1:**  
 new sequence are 100% matches with old sequence  
 *Information in match.tsv  
