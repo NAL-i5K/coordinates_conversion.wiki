@@ -70,7 +70,7 @@ XE | Number of supporting seeds | ignore
 * [samtools](http://samtools.sourceforge.net/)
 * Install Python 2.7
 * Install Python [pysam](http://pysam.readthedocs.io/en/latest/api.html) module  
-`sudo pip pysam`
+`sudo pip install pysam`
 
 ### Testing enviroment:
 * Python 2.7
