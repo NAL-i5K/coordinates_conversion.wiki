@@ -8,7 +8,7 @@ The coordinates are converted by the following algorithm
 In the following situation, the line in bedGraph will be removed.  
 
 * bedGraph_old_start and bedGraph_old_end coordinates not contained within match_old_start to match_old_end   
-* sequence name not found in the match.tsv   
+* sequence name not found in the match.tsv file (output from the [fasta_diff](https://github.com/NAL-i5K/coordinates_conversion/wiki/fasta_diff.py) program)
 
 ###bedGraph format
     chromA  chromStartA  chromEndA  dataValueA  
@@ -110,8 +110,7 @@ Scaffold1688 | 10333 | 11477 | KK246853.1 | 10333 | 11477
     Scaffold1688    6909    6910    1   
     Scaffold1688    6910    6911    3  
   
-**CASE4:**
-* Information in match.tsv not found
+**CASE4: Information in match.tsv not found**
 
 
 * original Bedgraph file  
