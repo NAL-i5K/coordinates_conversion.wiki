@@ -5,7 +5,7 @@ Stage 1: Find 100% matches
 Stage 2: Find 100% substrings, where the full length of a new sequence can be found as a substring of a old sequence  
 Stage 3: Find cases where part of the sequence was converted into Ns  
 
-*The programs can be run separately or piped together so that the intermediate match.tsv file isn’t saved to disk*   
+*Note that fasta_diff.py can be piped with another coordinates_conversion program so that the intermediate match.tsv file isn’t saved to disk*   
 
 ## Usage:  
         $ fasta_diff.py old.fa new.fa > match.tsv
