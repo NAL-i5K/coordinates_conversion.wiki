@@ -1,5 +1,5 @@
 ## Introduction
-Convert all the coordinates, IDs and some SAM attributes in a BAM file. Requires output from fasta_diff.py.
+Convert all the coordinates, IDs and some SAM attributes in a BAM file. Requires output from [fasta_diff.py](https://github.com/NAL-i5K/coordinates_conversion/wiki/fasta_diff.py).
   
 The coordinates are converted by the following algorithm    
 * BAM_new_start = BAM_old_start - match_old_start + match_new_start  
@@ -7,7 +7,7 @@ The coordinates are converted by the following algorithm
   
 In the following situation, the  alignment will be removed.  
 * BAM_old_start and BAM_old_end coordinates not contained within match_old_start to match_old_end   
-* Reference sequence name not found in the match.tsv file (output file from fasta_diff.py) 
+* Reference sequence name not found in the match.tsv file (output file from [fasta_diff.py](https://github.com/NAL-i5K/coordinates_conversion/wiki/fasta_diff.py)) 
 * Reference name of the mate/next read not found in the BAM file  
 * Position of the mate/next read outside the range of match_old_start to match_old_end  
   
