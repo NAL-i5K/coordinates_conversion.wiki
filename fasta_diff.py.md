@@ -11,7 +11,7 @@ Stage 3: Find cases where part of the sequence was converted into Ns
         $ fasta_diff.py old.fa new.fa > match.tsv
 
 ## Example progress output:
-        gmod-dev$ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv 
+        $ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv 
 
 ### output info     
      INFO     Reading alignment data from: <stdin>...  
@@ -44,7 +44,7 @@ Scaffold1688 | 2775 | 4110 | KK246853.1 | 2775 | 4110
 Scaffold1688 | 4670 | 5814 |  KK246853.1 | 4670 | 5814
   
 ##Running the program with –h prints the following help:
-        gmod-dev$ fasta_diff.py -h
+       $ fasta_diff.py -h
   
 ### 
     usage: fasta_diff.py [-h] [-o [OUT]] [-d] [-hc] [-v] old_fasta new_fasta  
