@@ -1,15 +1,15 @@
 ## Introduction
-convert all the coordinates, IDs and some SAM attributes in BAM file.
+Convert all the coordinates, IDs and some SAM attributes in a BAM file. Requires output from fasta_diff.py.
   
 The coordinates are converted by the following algorithm    
 * BAM_new_start = BAM_old_start - match_old_start + match_new_start  
 * BAM_old_end = BAM_old_end - match_old_start + match_new_start  
   
 In the following situation, the  alignment will be removed.  
-* IBAM_old_start and BAM_old_end beyond the range from match_old_start to match_old_end   
-* Reference sequence name not find in the match.tsv  
-* Reference name of the mate/next read not find in the BAM file  
-* Position of the mate/next read beyond the range from match_old_start to match_old_end  
+* BAM_old_start and BAM_old_end coordinates not contained within match_old_start to match_old_end   
+* Reference sequence name not found in the match.tsv file (output file from fasta_diff.py) 
+* Reference name of the mate/next read not found in the BAM file  
+* Position of the mate/next read outside the range of match_old_start to match_old_end  
   
 ### BAM format  
 Col | Field | Type | Brief description | state
@@ -33,7 +33,7 @@ tag | description | state
 --- | --- | --- 
 CC:Z | reference name of the next hit; “=” for the same chromosome(e.g. CC:Z:= ,CC:Z:Scaffold6) | CC:Z:= will become CC:A:= and the reference name of the next hit will be converted to new_id
 CP:i | leftmost coordinate of the next hit (e.g. CP:i:129991) | The coordinate will be converted.
-*If next hit not find in the bam file, then this alignment will be removed*
+*If the next hit is not found in the bam file, then this alignment will be removed*
 ####TopHat
 tag | description | state 
 --- | --- | --- 
@@ -49,11 +49,11 @@ XA:i:<N> | Aligned read belongs to stratum. | ignore
 ####STAR
 tag | description | state 
 --- | --- | --- 
-jI:B:I,Start1,End1,Start2,End2,… | Start and End of introns for all junctions (1-based) | Need to update! Currently, If detect this tag in the bam file, will just show warning messages.  
+jI:B:I,Start1,End1,Start2,End2,… | Start and End of introns for all junctions (1-based) | Need to update! Currently, if this tag is detected in the bam file, the program will just show warning messages.  
 ####BWA
 tag | description | state 
 --- | --- | --- 
-XA | Alternative hits; format: (chr,pos,CIGAR,NM;)* | Need to update! Currently, If detect this tag in the bam file, will just show warning messages.
+XA | Alternative hits; format: (chr,pos,CIGAR,NM;)* | Need to update! Currently, If this tag is detected in the bam file, the program will just show warning messages.
 X0 | Number of best hits | ignore
 X1 | Number of suboptimal hits found by BWA | ignore
 XN | Number of ambiguous bases in the referenece | ignore
@@ -69,7 +69,7 @@ XE | Number of supporting seeds | ignore
 ### Requirement:
 * [samtools](http://samtools.sourceforge.net/)
 * Install Python 2.7
-* Install Python [pysam] (http://pysam.readthedocs.io/en/latest/api.html) module  
+* Install Python [pysam](http://pysam.readthedocs.io/en/latest/api.html) module  
 `sudo pip pysam`
 
 ### Testing enviroment:
@@ -82,7 +82,7 @@ XE | Number of supporting seeds | ignore
 * match.tsv: the output from fasta_diff.py [wiki](https://github.com/NAL-i5K/coordinates_conversion/wiki/fasta_diff.py)
 * Bam file: the Bam file you want to update  
 
-*Before start process BAM file, you should sort and build index first!*  
+*Before processing the BAM file, you should sort and build index first!*  
 ###sorting BAM file (optional) 
     samtools sort input.bam -o input_sorted.bam
 ###build index  
@@ -93,10 +93,10 @@ XE | Number of supporting seeds | ignore
      python bam_update.py -a match.tsv input_sorted.bam  
   
 ### Example output INFO
-    (Bam_update_venv) [dytk@CentOS7 bin]$ python bam_update.py -a /home/data/athros/working_directory/conversion_commands/match.tsv /home/data/athros/original_coords/scaffold/analyses/user_contributed_data/Aros_ID06.bam
-    INFO       Reading alignment data from: /home/data/athros/working_directory/conversion_commands/match.tsv...   
+    $ python bam_update.py -a match.tsv Aros_ID06.bam
+    INFO       Reading alignment data from: match.tsv...   
     INFO       Alignments: 522
-    INFO       Processing bam file: /home/data/athros/original_coords/scaffold/analyses/user_contributed_data/Aros_ID06.bam...
+    INFO       Processing bam file: Aros_ID06.bam...
     INFO       Update tag SN and LN....
     INFO       Program record identifier TopHat
     INFO       Standard meaning tag: CC:Z, CP:i will be updated...
@@ -110,7 +110,7 @@ XE | Number of supporting seeds | ignore
 
 ###Result examples  
 **Header**  
-*Information in match.tsv  
+* Information in match.tsv  
   
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
@@ -118,13 +118,13 @@ Scaffold4138 | 0 | 2575 | KK249217.1 | 0 | 2575
 Scaffold4139 | 2368 | 8532 | JHOM01041610.1 | 0 | 6164
 Scaffold4140 | 0 | 3969 | KK249218.1 | 0 | 3969
   
-*original BAM file  
+* original BAM file  
   
     @SQ     SN:Scaffold4138 LN:2575 M5:2751c1c9b4731aae8db1e3f6aacb15d9     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
     @SQ     SN:Scaffold4139 LN:8532 M5:7c68096a6cbc2e46796e5a77f388e9dc     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
     @SQ     SN:Scaffold4140 LN:3969 M5:cf561bf80cef4ef9cde815c3aefec06c     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
   
-*updated bam file  
+* updated bam file  
   
     @SQ     SN:KK249217.1   LN:2575 M5:2751c1c9b4731aae8db1e3f6aacb15d9     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
     @SQ     SN:JHOM01041610.1       LN:6164 M5:7c68096a6cbc2e46796e5a77f388e9dc     UR:file:/Volumes/HD1/otau/i5kalignments/Otaur.scaffolds.fa
@@ -132,41 +132,41 @@ Scaffold4140 | 0 | 3969 | KK249218.1 | 0 | 3969
   
 
 **CASE1:**  
-new sequence are 100% matches with old sequence  
-*Information in match.tsv  
+New sequence is 100% match with old sequence  
+* Information in match.tsv  
     
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
 Scaffold1 | 0 | 2968087 | NW_012161901.1 | 0 | 2968087  
   
-*original BAM file  
+* original BAM file  
   
     HWI-ST580:259:D191TACXX:6:2212:12148:97597      147     Scaffold1       47512   3       101M    =       47314   -299    TTTCTCCCAATGTATCCGGTTATTTGACCTCCGAGGGAGTGACCTATGACGTGGAGGGTCGTTGAATCCAGGGAAATTTCTACCATTCGGTTTAAAAGACC   #####A>33DCA>999DDCC@;55A95?B=ADFFFHHHGHHDHIIHGF@GFGGGCIGHGFJJIJFIIIHHIJJJJIHIHEFAJJJJJIHHHHHFFFFFBCB   AS:i:0  XN:i:0  XM:i:0  XO:i:0  XG:i:0  NM:i:0  MD:Z:101        YT:Z:UU NH:i:2  CC:Z:=  CP:i:47512      HI:i:0  
 
-*updated bam file    
+* updated bam file    
   
     HWI-ST580:259:D191TACXX:6:2212:12148:97597      147     NW_012161901.1  47512   3       101M    =       47314   -299    TTTCTCCCAATGTATCCGGTTATTTGACCTCCGAGGGAGTGACCTATGACGTGGAGGGTCGTTGAATCCAGGGAAATTTCTACCATTCGGTTTAAAAGACC   #####A>33DCA>999DDCC@;55A95?B=ADFFFHHHGHHDHIIHGF@GFGGGCIGHGFJJIJFIIIHHIJJJJIHIHEFAJJJJJIHHHHHFFFFFBCB   AS:i:0  XN:i:0  XM:i:0  XO:i:0  XG:i:0  NM:i:0  MD:Z:101        YT:Z:UU NH:i:2  CC:A:=  CP:i:47512      HI:i:0
   
 **CASE2:**  
-new sequence is a 100% matches substring of the old sequence  
-*Information in match.tsv  
+new sequence is a substring of the old sequence with 100% match
+* Information in match.tsv  
   
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
 Scaffold4139 | 2368 | 8532 | JHOM01041610.1 | 0 | 6164  
   
-*original bam file  
+* original bam file  
   
     CCRI0219:155:C2LNBACXX:1:2210:11347:56234       137     Scaffold4139    3375    50      49M     *       0       0       GGTGATCGGCCACACTGGGACTGAGACACGGCCCAGACTCCTACGGGAG       IJ2CFHGIIIJJDIIIIIIDHIIEIJIGIIJGGIHHE?;BEECCBCD;@       MD:Z:1A5A41     RG:Z:RG1        XG:i:0  NH:i:1  NM:i:2  XM:i:2  XN:i:0  XO:i:0  AS:i:-12        YT:Z:UU  
   
-*updated bam file  
+* updated bam file  
    
     CCRI0219:155:C2LNBACXX:1:2210:11347:56234       137     JHOM01041610.1  1007    50      49M     *       0       0       GGTGATCGGCCACACTGGGACTGAGACACGGCCCAGACTCCTACGGGAG       IJ2CFHGIIIJJDIIIIIIDHIIEIJIGIIJGGIHHE?;BEECCBCD;@       MD:Z:1A5A41     RG:Z:RG1        XG:i:0  NH:i:1  NM:i:2  XM:i:2  XN:i:0  XO:i:0  AS:i:-12        YT:Z:UU  
        
 **CASE3:** 
   
-part of the sequence was converted into Ns  
-*Information in match.tsv  
+part of the original sequence was converted into Ns  
+* Information in match.tsv  
   
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
@@ -176,10 +176,10 @@ Scaffold1688 | 4670 | 5814 | KK246853.1 | 4670 | 5814
 Scaffold1688 | 8337 | 8871 | KK246853.1 | 8337 | 8871
 Scaffold1688 | 10333 | 11477 | KK246853.1 | 10333 | 11477  
   
-*original bam file  
+* original bam file  
   
     CCRI0219:155:C2LNBACXX:2:1302:21100:79098       163     Scaffold1688    4       50      45M     =       88      151     CTGCAGCAAATCGTACCGATATCCGCATCAGGTCTCCAAGGTGAA   EFGF+<CGIJJGE<ABFBEGEHFF==D<FCFFFCFFGCGI;.@;A   MD:Z:45 RG:Z:RG1        XG:i:0  NH:i:1  NM:i:0  XM:i:0  XN:i:0  XO:i:0  AS:i:0  YT:Z:UU  
   
-*updated bam file  
+* updated bam file  
   
     CCRI0219:155:C2LNBACXX:2:1302:21100:79098       163     KK246853.1      4       50      45M     =       88      151     CTGCAGCAAATCGTACCGATATCCGCATCAGGTCTCCAAGGTGAA   EFGF+<CGIJJGE<ABFBEGEHFF==D<FCFFFCFFGCGI;.@;A   MD:Z:45 RG:Z:RG1        XG:i:0  NH:i:1  NM:i:0  XM:i:0  XN:i:0  XO:i:0  AS:i:0  YT:Z:UU
