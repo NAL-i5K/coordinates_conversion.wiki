@@ -50,7 +50,7 @@ tag | description | state
 --- | --- | --- 
 CC:Z | reference name of the next hit; “=” for the same chromosome(e.g. CC:Z:= ,CC:Z:Scaffold6) | CC:Z:= will become CC:A:= and the reference name of the next hit will be converted to new_id
 CP:i | leftmost coordinate of the next hit (e.g. CP:i:129991) | The coordinate will be converted.
-*If the next hit is not found in the bam file, then this alignment will be removed*  
+**If the next hit is not found in the bam file, this alignment will be removed**  
 
   
 * Due to different programs have different attribute tags, tags will be updated according to the information in the @PG tag.  
@@ -79,7 +79,7 @@ CP:i | leftmost coordinate of the next hit (e.g. CP:i:129991) | The coordinate w
 * Program record identifier will be "STAR"    
 * bam_update.py may print out `Program record identifier TopHat` and `Program record identifier STAR`;However, bam_update.py will only handle the Custom tag of STAR.
   
-*If bam_update.py can't recognize the program id, it will only update CC and CP tag.*
+**If bam_update.py can't recognize the program id, it will only update CC and CP tag.**
 
 
 ####TopHat
