@@ -55,8 +55,8 @@ CP:i | leftmost coordinate of the next hit (e.g. CP:i:129991) | The coordinate w
   
 * Due to different programs have different attribute tags, tags will be updated according to the information in the @PG tag.  
 * Currently, bam_update.py can only handle the program in the Program_list.  
-*If the program id is "tophat" not "TopHat", bam_update.py won't recognize it.* 
-`Program_list = ["TopHat","STAR","Bowtie","BWA"]`
+*If the program id is "tophat" not "TopHat", bam_update.py won't recognize it.*   
+`Program_list = ["TopHat","STAR","Bowtie","BWA"]`  
 * bam_update.py assumes that the bam header information will have only one program.   
   
 ####Example  
