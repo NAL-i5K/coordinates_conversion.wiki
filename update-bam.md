@@ -11,7 +11,24 @@ In the following situation, the  alignment will be removed.
 * Reference name of the mate/next read not found in the BAM file  
 * Position of the mate/next read outside the range of match_old_start to match_old_end  
   
-### BAM format  
+### The header section  
+  
+    @HD     VN:1.0  SO:coordinate  
+    @SQ     SN:Scaffold1    LN:3368518  
+    @SQ     SN:Scaffold10   LN:426552  
+    @PG     ID:TopHat       VN:2.1.0        CL:/home/abuechle/bin/tophat-2.1.0.Linux_x86_64/tophat -o /nfs/projects/solexa/analysis/Onthophagus_Zattara/tophatRC/GSF-863-22-ctrlM-BRN_S22_R1_001.fastq.gz_run1_thout --transcriptome-index=/nfs/projects/solexa/analysis/Onthophagus_Zattara/GenomeGuidedOnthophagusAssembly/transcriptome-index -p 8 --b2-very-sensitive --read-edit-dist 2 /nfs/projects/solexa/analysis/Onthophagus_Zattara/GenomeGuidedOnthophagusAssembly/Otaur.scaffolds /nfs/projects/solexa/analysis/Onthophagus_Zattara/fastq_run1/reverse_complement//GSF-863-22-ctrlM-BRN_S22_R1_001.fastq.gz  
+  
+Tag | Description | state  
+ --- | ---  | ---    
+VN | Format version. | remain the same
+SO | Sorting order of alignments. | remain the same
+SN | Reference sequence name. | updated
+LN | Reference sequence length. | updated
+ID | Format version. | remain the same
+PN | Program name. | remain the same
+
+  
+### The alignment section  
 Col | Field | Type | Brief description | state
 --- | --- | --- | --- | --- | 
 1 | QNAME | String | Query template NAME | remain the same
@@ -33,7 +50,38 @@ tag | description | state
 --- | --- | --- 
 CC:Z | reference name of the next hit; “=” for the same chromosome(e.g. CC:Z:= ,CC:Z:Scaffold6) | CC:Z:= will become CC:A:= and the reference name of the next hit will be converted to new_id
 CP:i | leftmost coordinate of the next hit (e.g. CP:i:129991) | The coordinate will be converted.
-*If the next hit is not found in the bam file, then this alignment will be removed*
+*If the next hit is not found in the bam file, then this alignment will be removed*  
+
+  
+* Due to different programs have different attribute tags, tags will be updated according to the information in the @PG tag.  
+* Currently, bam_update.py can only handle the program in the Program_list. 
+*If the program id is "tophat" not "TopHat", bam_update.py won't recognize it.* 
+`Program_list = ["TopHat","STAR","Bowtie","BWA"]`
+* bam_update.py assumes that the bam header information will have only one program.   
+  
+####Example  
+**CASE1** 
+   
+    @PG     ID:TopHat       VN:2.1.0  
+    @PG     ID:TopHat-32139BF8  
+* Program record identifier will be "TopHat"  
+  
+**CASE2**  
+  
+    @PG     ID:TopHat-32139BF8  
+    @PG     ID:TopHat       VN:2.1.0  
+* Program record identifier will be "TopHat"  
+  
+**CASE3**  
+  
+    @PG     ID:TopHat       VN:2.1.0  
+    @PG     ID:STAR       VN:2.1.0  
+* Program record identifier will be "STAR"    
+* bam_update.py may print out `Program record identifier TopHat` and `Program record identifier STAR`;However, bam_update.py will only handle the Custom tag of STAR.
+  
+*If bam_update.py can't recognize the program id, it will only update CC and CP tag.*
+
+
 ####TopHat
 tag | description | state 
 --- | --- | --- 
