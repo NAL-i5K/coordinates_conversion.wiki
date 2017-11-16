@@ -35,17 +35,17 @@ old_id | old_start | old_end | new_id | new_start | new_end
 Scaffold1 | 0 | 3368518 | KK245166.1 | 0 | 3368518  
 
 * original Bedgraph file  
-  
+```  
     Scaffold1       28      35      1  
     Scaffold1       35      36      2  
     Scaffold1       36      37      3  
-  
+```  
 * updated Bedgraph file  
-  
+```  
     KK245166.1      28      35      1  
     KK245166.1      35      36      2  
     KK245166.1      36      37      3  
-  
+```  
   
 **CASE2: New sequence is a substring of the old sequence with 100% match**  
   
@@ -56,26 +56,26 @@ old_id | old_start | old_end | new_id | new_start | new_end
 Scaffold4139 | 2368 | 8532 | JHOM01041610.1 | 0 | 6164  
   
 * original Bedgraph file  
-  
+```  
     Scaffold4139    265     337     3  
     Scaffold4139    337     340     1   
     Scaffold4139    340     3299    0  
     Scaffold4139    3299    3324    1  
     Scaffold4139    3324    3325    4  
     Scaffold4139    3325    3326    5  
-  
+```  
 * updated Bedgraph file 
-   
+```   
     JHOM01041610.1  931     956     1  
     JHOM01041610.1  956     957     4  
     JHOM01041610.1  957     958     5  
-  
+```  
 * removed Bedgraph file  
-  
+```  
     Scaffold4139    265     337     3  
     Scaffold4139    337     340     1  
     Scaffold4139    340     3299    0  
-  
+```  
 **CASE3: part of the old sequence was converted into Ns**  
   
 * Information in match.tsv  
@@ -90,37 +90,38 @@ Scaffold1688 | 10333 | 11477 | KK246853.1 | 10333 | 11477
   
 
 * original Bedgraph file  
-  
+```  
     Scaffold1688    5735    5738    1  
     Scaffold1688    5738    5784    0  
     Scaffold1688    5784    5807    1  
     Scaffold1688    5807    6909    0   
     Scaffold1688    6909    6910    1   
     Scaffold1688    6910    6911    3  
-  
+```  
 * updated Bedgraph file  
-  
+```  
     KK246853.1      5735    5738    1  
     KK246853.1      5738    5784    0  
     KK246853.1      5784    5807    1  
-
+```
 * removed Bedgraph file 
-  
+```  
     Scaffold1688    5807    6909    0   
     Scaffold1688    6909    6910    1   
     Scaffold1688    6910    6911    3  
-  
+```  
 **CASE4: Information in match.tsv not found**
 
 
 * original Bedgraph file  
-  
+```  
     Scaffold5211    2790    2865    1  
     Scaffold5211    2926    2962    1  
     Scaffold5211    2963    3001    1  
-  
+```  
 * removed Bedgraph file  
-  
+```  
     Scaffold5211    2790    2865    1  
     Scaffold5211    2926    2962    1  
     Scaffold5211    2963    3001    1 
+```
