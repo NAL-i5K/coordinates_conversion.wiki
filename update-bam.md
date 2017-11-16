@@ -9,7 +9,7 @@ Convert all the coordinates, IDs and some attributes in a BAM file. Requires out
   5. new_start - the start position of the sequence in new_fasta  
   6. new_end - the end position of the sequence in new_fasta
     
-####Example   
+#### Example   
 **output from fasta_diff.py**
   
     Scaffold139     0       46566   NW_012161945.1  0       46566  
@@ -25,7 +25,7 @@ SN | Reference sequence name. | According to information in the output file from
 LN | Reference sequence length. | According to information in the output file from fasta_diff.py, converted the Reference sequence length to new one.
 ID | Format version. | keep
 PN | Program name. | keep
-####Example
+#### Example
 **output from fasta_diff.py**
   
     Scaffold4140    0        3969    KK249218.1      0       3969 
