@@ -1,10 +1,17 @@
 ## fasta_diff.py
   
 Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm:  
+```
 Stage 1: Find 100% matches  
 Stage 2: Find 100% substrings, where the full length of a new sequence can be found as a substring of a old sequence  
-Stage 3: Find cases where part of the sequence was converted into Ns  
-
+Stage 3: Find cases where part of the sequence was converted into Ns
+         1. split new seq by Ns into multiple substrings
+         2. find an old seq with all substrings and also in order
+         3. if found, write an alignment line for every substring
+         4. check if the alignment line of every substring can be joining together  
+         5. check if the next base of the old sequence is same as the next base of the new sequence. If so extend both the end coordinate of old and new seuqnece in the 'alignment line'.
+```  
+  
 *Note that fasta_diff.py can be piped with another coordinates_conversion program so that the intermediate match.tsv file isn’t saved to disk*   
 
 ## Usage:  
@@ -32,7 +39,7 @@ Stage 3: Find cases where part of the sequence was converted into Ns
      INFO       Unmatched sequences in old FASTA: 1035  
      INFO       Unmatched sequences in new FASTA: 0  
 
-## Example output file(match.tsv)  
+### Example output file(match.tsv)  
 Outputs the 6 columns as tab-separated values: old_id, old_start, old_end, new_id, new_start, new_end
   
 old_id | old_start | old_end | new_id | new_start | new_end
@@ -43,7 +50,8 @@ Scaffold1688 | 0 | 390 | KK246853.1 | 0 | 390
 Scaffold1688 | 2775 | 4110 | KK246853.1 | 2775 | 4110
 Scaffold1688 | 4670 | 5814 |  KK246853.1 | 4670 | 5814
   
-##Running the program with –h prints the following help:
+
+## Running the program with –h prints the following help:
        $ fasta_diff.py -h
   
 ### 
