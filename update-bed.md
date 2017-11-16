@@ -30,6 +30,7 @@ In the following situation, the line in the bed file will be removed.
     python [path-to-script]/bed_update.py -a [path-to-match.tsv] [path-to-Bed]  
   
 ### Message Example: 
+  
     INFO     Reading alignment data from: match.tsv...
     INFO       Alignments: 61768
     INFO     Processing Bed file: female_Nvit_RNAseq_alignments_junctions.bed...
@@ -42,36 +43,44 @@ In the following situation, the line in the bed file will be removed.
     
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
-Scaffold1 | 0 | 10378279 | KK961494.1 | 0 | 10378279
+Scaffold1 | 0 | 10378279 | KK961494.1 | 0 | 10378279  
+    
   
-* original Bed file
-       
-    Scaffold1       124699  125610  JUNC00000001    1       -       124699  125610  255,0,0 2       38,63   0,848
-    Scaffold1       125687  127004  JUNC00000002    1       -       125687  127004  255,0,0 2       42,59   0,1258
+* original Bed file    
   
-* updated Bed file  
+```        
+Scaffold1       124699  125610  JUNC00000001    1       -       124699  125610  255,0,0 2       38,63   0,848  
+Scaffold1       125687  127004  JUNC00000002    1       -       125687  127004  255,0,0 2       42,59   0,1258  
+```
   
-    KK961494.1      124699  125610  JUNC00000001    1       -       124699  125610  255,0,0 2       38,63   0,848
-    KK961494.1      125687  127004  JUNC00000002    1       -       125687  127004  255,0,0 2       42,59   0,1258
-  
+* updated Bed file    
+   
+```  
+KK961494.1      124699  125610  JUNC00000001    1       -       124699  125610  255,0,0 2       38,63   0,848
+KK961494.1      125687  127004  JUNC00000002    1       -       125687  127004  255,0,0 2       42,59   0,1258
+```
+   
 **CASE2: New sequence is a substring of the old sequence with 100% match**  
 * Information in match.tsv  
   
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
 Scaffold500 | 2215 | 777787 | KK961993.1 | 0 | 775572
-  
+   
 * original Bed file  
+    
+```
+Scaffold500     194     2394    JUNC00072458    1       +       194     2394    255,0,0 2       79,22   0,2178
+Scaffold500     106343  110442  JUNC00072459    61      -       106343  110442  255,0,0 2       99,92   0,4007```
+```
+    
+* updated Bed file  
   
-    Scaffold500     194     2394    JUNC00072458    1       +       194     2394    255,0,0 2       79,22   0,2178
-    Scaffold500     106343  110442  JUNC00072459    61      -       106343  110442  255,0,0 2       99,92   0,4007
-  
-* updated Bed file 
-  
-    KK961993.1      104128  108227  JUNC00072459    61      -       104128  108227  255,0,0 2       99,92   0,4007
-  
+```
+KK961993.1      104128  108227  JUNC00072459    61      -       104128  108227  255,0,0 2       99,92   0,4007
+```
 * removed Bed file
-  
+    
     Scaffold500     194     2394    JUNC00072458    1       +       194     2394    255,0,0 2       79,22   0,2178
   
 **CASE3: part of the old sequence was converted into Ns**  
@@ -83,20 +92,20 @@ Scaffold423 | 43403 | 44185 | KK961916.1 | 43403 | 44185
 Scaffold423  | 45136 | 48693 | KK961916.1 | 45136 | 48693
   
 * original Bed file  
-  
-    Scaffold423     42315   43335   JUNC00064280    4       -       42315   43335   255,0,0 2       69,81   0,939
-    Scaffold423     45134   45845   JUNC00064281    7       -       45134   45845   255,0,0 2       87,94   0,617
-    Scaffold423     45799   46062   JUNC00064282    6       -       45799   46062   255,0,0 2       85,94   0,169
-
+```  
+Scaffold423     42315   43335   JUNC00064280    4       -       42315   43335   255,0,0 2       69,81   0,939
+Scaffold423     45134   45845   JUNC00064281    7       -       45134   45845   255,0,0 2       87,94   0,617
+Scaffold423     45799   46062   JUNC00064282    6       -       45799   46062   255,0,0 2       85,94   0,169
+```
 * updated Bed file 
-  
-    KK961916.1      42315   43335   JUNC00064280    4       -       42315   43335   255,0,0 2       69,81   0,939
-    KK961916.1      45799   46062   JUNC00064282    6       -       45799   46062   255,0,0 2       85,94   0,169
-  
+```  
+KK961916.1      42315   43335   JUNC00064280    4       -       42315   43335   255,0,0 2       69,81   0,939
+KK961916.1      45799   46062   JUNC00064282    6       -       45799   46062   255,0,0 2       85,94   0,169
+```  
 * removed Bed file
-  
-    Scaffold423     45134   45845   JUNC00064281    7       -       45134   45845   255,0,0 2       87,94   0,617
-
+```  
+Scaffold423     45134   45845   JUNC00064281    7       -       45134   45845   255,0,0 2       87,94   0,617
+```
 
 
 
