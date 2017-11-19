@@ -1,26 +1,45 @@
 ## fasta_diff.py
   
-Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm:  
+Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm.
+
+### Algorithm:  
+
+* Stage 1: Find 100% matches  
+* Stage 2: Find 100% substrings, where the full length of a new sequence can be found as a substring of a old sequence  
+* Stage 3: Find cases where part of the sequence was converted into Ns
+
+#### Detail of Stage3  
+Find cases where part of the sequence was converted into Ns
+1. split new seq by Ns into multiple substrings
+2. find an old seq with all substrings and also in order
+3. if found, write an alignment line for every substring
+4. check if the alignment line of every substring can be joining together  
+5. check if the next base of the old sequence is same as the next base of the new sequence. If so extend both the end coordinate of old and new seuqnece in the 'alignment line'.
+##### Example 1
+![](https://gitlab.com/i5k_Workspace/workspace_roadmap/uploads/5cbb065d05e9d86f91be87a172789d59/image.png)  
+Coordinate mappings (0-based):  
 ```
-Stage 1: Find 100% matches  
-Stage 2: Find 100% substrings, where the full length of a new sequence can be found as a substring of a old sequence  
-Stage 3: Find cases where part of the sequence was converted into Ns
-         1. split new seq by Ns into multiple substrings
-         2. find an old seq with all substrings and also in order
-         3. if found, write an alignment line for every substring
-         4. check if the alignment line of every substring can be joining together  
-         5. check if the next base of the old sequence is same as the next base of the new sequence. If so extend both the end coordinate of old and new seuqnece in the 'alignment line'.
+Old     0       8       New     0       8
+Old     8       29      New     9       30
+Old     31      36      New     30      35 
+```
+
+##### Example 2
+![](https://gitlab.com/i5k_Workspace/workspace_roadmap/uploads/9ce69ca18d8f8741a2b70fff07e16041/image.png)  
+Coordinate mappings (0-based):  
+```
+Old     0       9       New     0       9
+Old     11      19      New     11      19
 ```  
   
-*Note that fasta_diff.py can be piped with another coordinates_conversion program so that the intermediate match.tsv file isn’t saved to disk*   
-
 ## Usage:  
         $ fasta_diff.py old.fa new.fa > match.tsv
+*Note that fasta_diff.py can be piped with another coordinates_conversion program so that the intermediate match.tsv file isn’t saved to disk* 
 
-## Example progress output:
+### Example progress output:
         $ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv 
 
-### output info     
+#### output info     
      INFO     Reading alignment data from: <stdin>...  
      INFO     Reading old FASTA file (/app/data/other_species/diacit/diaci1.1/diaci1.1.fa)...  
      INFO       Unique sequences: 163023  
@@ -39,7 +58,7 @@ Stage 3: Find cases where part of the sequence was converted into Ns
      INFO       Unmatched sequences in old FASTA: 1035  
      INFO       Unmatched sequences in new FASTA: 0  
 
-### Example output file(match.tsv)  
+#### Example output file(match.tsv)  
 Outputs the 6 columns as tab-separated values: old_id, old_start, old_end, new_id, new_start, new_end
   
 old_id | old_start | old_end | new_id | new_start | new_end
@@ -51,10 +70,10 @@ Scaffold1688 | 2775 | 4110 | KK246853.1 | 2775 | 4110
 Scaffold1688 | 4670 | 5814 |  KK246853.1 | 4670 | 5814
   
 
-## Running the program with –h prints the following help:
+### Running the program with –h prints the following help:
        $ fasta_diff.py -h
   
-### 
+#### 
     usage: fasta_diff.py [-h] [-o [OUT]] [-d] [-hc] [-v] old_fasta new_fasta  
 
     Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm:  
