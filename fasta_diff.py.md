@@ -15,16 +15,8 @@ Find cases where part of the sequence was converted into Ns
 3. if found, write an alignment line for every substring
 4. check if the alignment line of every substring can be joining together  
 5. check if the next base of the old sequence is same as the next base of the new sequence. If so extend both the end coordinate of old and new seuqnece in the 'alignment line'.
-##### Example 1
-![](https://gitlab.com/i5k_Workspace/workspace_roadmap/uploads/5cbb065d05e9d86f91be87a172789d59/image.png)  
-Coordinate mappings (0-based):  
-```
-Old     0       8       New     0       8
-Old     8       29      New     9       30
-Old     31      36      New     30      35 
-```
 
-##### Example 2
+##### Example
 ![](https://gitlab.com/i5k_Workspace/workspace_roadmap/uploads/9ce69ca18d8f8741a2b70fff07e16041/image.png)  
 Coordinate mappings (0-based):  
 ```
