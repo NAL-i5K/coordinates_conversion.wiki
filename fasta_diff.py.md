@@ -23,7 +23,10 @@ Coordinate mappings (0-based):
 Old     0       9       New     0       9
 Old     11      19      New     11      19
 ```  
-  
+* Outputs the 6 columns as tab-separated values: old_id, old_start, old_end, new_id, new_start, new_end
+* There are two models in this example: blue (0-based: 3 - 9; 1-based: 4 - 9) and red (0-based: 10 - 14; 1-based: 11 - 14)  
+* After using the conversion program, the model with coordinates that are not contained within match_old_start to match_old_end will be removed. Therefore, the red one will be removed and the blue one will be remained. 
+
 ## Usage:  
         $ fasta_diff.py old.fa new.fa > match.tsv
 *Note that fasta_diff.py can be piped with another coordinates_conversion program so that the intermediate match.tsv file isn’t saved to disk* 
@@ -51,7 +54,6 @@ Old     11      19      New     11      19
      INFO       Unmatched sequences in new FASTA: 0  
 
 #### Example output file(match.tsv)  
-Outputs the 6 columns as tab-separated values: old_id, old_start, old_end, new_id, new_start, new_end
   
 old_id | old_start | old_end | new_id | new_start | new_end
 --- | --- | --- | --- | --- | ---
