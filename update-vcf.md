@@ -43,35 +43,37 @@ Scaffold1688    4670    5814    KK246853.1      4670    5814
 Scaffold1688    8337    8871    KK246853.1      8337    8871
 Scaffold1688    10333   11477   KK246853.1      10333   11477
 ```
-- VCF file
-    - meta-information lines
-        - original  
+VCF file  
+- meta-information lines  
+  
+original  
 ```
 ##contig=<ID=Scaffold1687,length=41690>
 ##contig=<ID=Scaffold1688,length=11477>
 ##contig=<ID=Scaffold1689,length=8196>
 ##reference=old_reference.fa
 ```  
-        - updated  
+  
+updated  
 ```
 ##contig=<length=41690,ID=KK246852.1>
 ##contig=<length=11477,ID=KK246853.1>
 ##contig=<length=8196,ID=KK246854.1>  
 ##reference=new_reference.fa
 ```  
-    - data linesdata lines
-        - original   
+- data linesdata lines  
+original   
 ```
 Scaffold1688    11067   .       G       A       52.74   .       AC=2;AF=1.00;AN=2;DP=2;ExcessHet=3.0103;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=50.00;QD=26.37;SOR=2.303 GT:AD:DP:GQ:PL  1/1:0,2:2:6:80,6,0
 Scaffold4139    57      .       A       T       56.74   .       AC=2;AF=1.00;AN=2;DP=2;ExcessHet=3.0103;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=50.00;QD=28.37;SOR=2.303 GT:AD:DP:GQ:PL  1/1:0,2:2:6:84,6,0
 Scaffold4139    3359    .       A       T       377.77  .       AC=1;AF=0.500;AN=2;BaseQRankSum=-0.469;ClippingRankSum=0.000;DP=14;ExcessHet=3.0103;FS=3.256;MLEAC=1;MLEAF=0.500;MQ=50.00;MQRankSum=0.000;QD=26.98;ReadPosRankSum=1.736;SOR=0.105       GT:AD:DP:GQ:PL  0/1:2,12:14:48:406,0,48
 ```  
-        - updated  
+updated  
 ```
 KK246853.1      11067   .       G       A       52.74   .       AC=2;AF=1.00;AN=2;DP=2;ExcessHet=3.0103;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=50.00;QD=26.37;SOR=2.303 GT:AD:DP:GQ:PL  1/1:0,2:2:6:80,6,0
 JHOM01041610.1  991     .       A       T       377.77  .       AC=1;AF=0.500;AN=2;BaseQRankSum=-0.469;ClippingRankSum=0.000;DP=14;ExcessHet=3.0103;FS=3.256;MLEAC=1;MLEAF=0.500;MQ=50.00;MQRankSum=0.000;QD=26.98;ReadPosRankSum=1.736;SOR=0.105       GT:AD:DP:GQ:PL  0/1:2,12:14:48:406,0,48
 ```  
-         - removed   
+removed   
 ```
 Scaffold4139    57      .       A       T       56.74   .       AC=2;AF=1.00;AN=2;DP=2;ExcessHet=3.0103;FS=0.000;MLEAC=2;MLEAF=1.00;MQ=50.00;QD=28.37;SOR=2.303 GT:AD:DP:GQ:PL  1/1:0,2:2:6:84,6,0
 ```
