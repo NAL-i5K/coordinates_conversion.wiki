@@ -27,7 +27,7 @@ In the following situation, the line in the bed file will be removed.
   * blockStarts (remains the same)
   
 ### Usage: 
-    python [path-to-script]/bed_update.py -a [path-to-match.tsv] [path-to-Bed]  
+    python [path-to-script]/update_bed.py -a [path-to-match.tsv] [path-to-Bed]  
   
 ### Message Example: 
   
