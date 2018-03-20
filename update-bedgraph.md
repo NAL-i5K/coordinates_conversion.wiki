@@ -16,7 +16,7 @@ In the following situation, the line in bedGraph will be removed.
 *chrom, chromStart, chromEnd will be updated*
 
 ### Usage: 
-    python [path-to-script]/bedgraph_update.py -a [path-to-match.tsv] [path-to-BedGraph]
+    python [path-to-script]/update_bedgraph.py -a [path-to-match.tsv] [path-to-BedGraph]
 
 ### Message Example: 
     INFO     Reading alignment data from: match.tsv...
