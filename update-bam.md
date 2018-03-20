@@ -164,10 +164,10 @@ Before processing the BAM file, you should build index first!
 
 
 ### Usage:
-     python bam_update.py -a match.tsv input_sorted.bam  
+     python update_bam.py -a match.tsv input_sorted.bam  
   
 ### Example output INFO
-    $ python bam_update.py -a match.tsv Aros_ID06.bam
+    $ python update_bam.py -a match.tsv Aros_ID06.bam
     INFO       Reading alignment data from: match.tsv...   
     INFO       Alignments: 522
     INFO       Processing bam file: Aros_ID06.bam...
