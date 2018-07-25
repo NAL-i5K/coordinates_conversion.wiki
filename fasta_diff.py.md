@@ -63,12 +63,25 @@ Scaffold1688 | 0 | 390 | KK246853.1 | 0 | 390
 Scaffold1688 | 2775 | 4110 | KK246853.1 | 2775 | 4110
 Scaffold1688 | 4670 | 5814 |  KK246853.1 | 4670 | 5814
   
-
+#### Example report file
+If `-r [report]` or `--report [report]` is given, fasta_diff.py will generate a report for the unmatched sequences in new FASTA file.
+```
+#Sequence_ID    Sequence_length Stage
+#Stage 1 - match_identical_sequence:
+JJRW01S0013007.1        93719   Stage 1
+JJRW01S0001013.1        399926  Stage 1
+JJRW01S0000843.1        319524  Stage 1
+#Stage 2 - match_truncated_sequence:
+JJRW01S0013007.1        93719   Stage 2
+JJRW01S0001013.1        399926  Stage 2
+#Stage 3 - match_split_subsequence:
+JJRW01S0001013.1        399926  Stage 3
+```
 ### Running the program with –h prints the following help:
        $ fasta_diff.py -h
   
 #### 
-    usage: fasta_diff.py [-h] [-o [OUT]] [-d] [-hc] [-v] old_fasta new_fasta  
+    usage: fasta_diff.py [-h] [-o [OUT]] [-r REPORT] [-d] [-hc] [-v] old_fasta new_fasta  
 
     Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm:  
     Stage 1: Find 100% matches  
@@ -85,6 +98,9 @@ Scaffold1688 | 4670 | 5814 |  KK246853.1 | 4670 | 5814
       -h, --help            show this help message and exit  
       -o [OUT], --out [OUT]  
                             The output alignment file (default: STDOUT)  
+      -r REPORT, --report REPORT
+                            Generate a report for the unmatched sequences in new
+                            FASTA file.
       -d, --debug           If set, partial results are saved in a  
                             *_stage_i_pickle file after each stage, unmatched  
                             sequences after each stage are saved in a  
