@@ -2,7 +2,7 @@ Update the sequence id and coordinates of a GFF3 file using an alignment file ge
   
 ## Usage:
 **Before processing the GFF file, you should sort the GFF file first!**  
-you can sort the GFF file by using [gff3_sort.py](https://github.com/NAL-i5K/GFF3toolkit/blob/master/gff3_sort.md)  
+you can sort the GFF file by using [gff3_sort.py](https://github.com/NAL-i5K/GFF3toolkit/blob/master/docs/gff3_sort.md)  
 `python2.7 gff3_sort.py -g example.gff3 -og example_sorted.gff3`
 
 ### Example1:
