@@ -4,17 +4,18 @@ Compares two very similar FASTA files and outputs coordinate mappings using a mu
 
 ### Algorithm:  
 
-* Stage 1: Find 100% matches  
-* Stage 2: Find 100% substrings, where the full length of a new sequence can be found as a substring of a old sequence  
-* Stage 3: Find cases where part of the sequence was converted into Ns
-
-#### Detail of Stage3  
-Find cases where part of the sequence was converted into Ns
-1. split new seq by Ns into multiple substrings
-2. find an old seq with all substrings and also in order
-3. if found, write an alignment line for every substring
-4. check if the alignment line of every substring can be joining together  
-5. check if the next base of the old sequence is same as the next base of the new sequence. If so extend both the end coordinate of old and new seuqnece in the 'alignment line'.
+- Stage 1: Find 100% matches  
+- Stage 2: Find 100% substrings, where the full length of a new sequence can be found as a substring of a old sequence  
+- Stage 3: Find cases where part of the sequence was converted into Ns
+    1. split new seq by Ns into multiple substrings
+    2. find an old seq with all substrings and also in order
+    3. if found, write an alignment line for every substring
+    4. check if the alignment line of every substring can be joining together  
+    5. check if the next base of the old sequence is same as the next base of the new sequence. If so extend both the end coordinate of old and new seuqnece in the 'alignment line'.
+- Stage 4: Find cases where a old sequence is split into two or more new sequences
+    1. check if there is a old sequence mapped to two or more new sequences
+    2. check if there is no overlap between the coordinate mappings of new sequences
+    3. write alignment lines for every coordinate mappings
 
 ##### Example
 ![](https://gitlab.com/i5k_Workspace/workspace_roadmap/uploads/9ce69ca18d8f8741a2b70fff07e16041/image.png)  
@@ -35,6 +36,7 @@ Old     11      19      New     11      19
         $ fasta_diff.py /app/data/other_species/diacit/diaci1.1/diaci1.1.fa /app/data/other_species/diacit/NCBI_RefSeq_diaci1.1/scaffold/121845_ref_Diaci_psyllid_genome_assembly_version_1.1_chrUn.fa > match.tsv 
 
 #### output info     
+```
      INFO     Reading alignment data from: <stdin>...  
      INFO     Reading old FASTA file (/app/data/other_species/diacit/diaci1.1/diaci1.1.fa)...  
      INFO       Unique sequences: 163023  
@@ -52,6 +54,11 @@ Old     11      19      New     11      19
      INFO       Matched sequences: 161988 (New : 755)  
      INFO       Unmatched sequences in old FASTA: 1035  
      INFO       Unmatched sequences in new FASTA: 0  
+     INFO     Stage 4 - one_to_multiple_match (New : 0)
+     INFO       Matched sequences: 161988 (New : 0)
+     INFO       Unmatched sequences in old FASTA: 1035
+     INFO       Unmatched sequences in new FASTA: 0    
+```
 
 #### Example output file(match.tsv)  
   
@@ -76,6 +83,8 @@ JJRW01S0013007.1        93719   Stage 2
 JJRW01S0001013.1        399926  Stage 2
 #Stage 3 - match_split_subsequence:
 JJRW01S0001013.1        399926  Stage 3
+#Stage 4 - one_to_multiple_match:
+JJRW01S0001013.1        399926  Stage 4
 ```
 ### Running the program with –h prints the following help:
        $ fasta_diff.py -h
@@ -86,7 +95,8 @@ JJRW01S0001013.1        399926  Stage 3
     Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm:  
     Stage 1: Find 100% matches  
     Stage 2: Find 100% substrings, where the full length of a new sequence can be found as a substring of a old sequence  
-    Stage 3: Find cases where part of the sequence was converted into Ns  
+    Stage 3: Find cases where part of the sequence was converted into Ns 
+    Stage 4: Find cases where a old sequence is split into two or more new sequences 
     Outputs the 6 columns as tab-separated values: old_id, old_start, old_end, new_id, new_start, new_end  
     Originally created to compare the NCBI version to the original reference of Diaphorina citri  
 
