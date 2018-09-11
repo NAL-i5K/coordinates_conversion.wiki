@@ -1,4 +1,5 @@
-## coordinates_conversion - Python programs for converting reference sequence IDs and coordinates in Gff3, bam, bed, or bedgraph file formats based on the output from fasta_diff.
+## coordinates_conversion
+Python programs for converting reference sequence IDs and coordinates in Gff3, bam, bed, or bedgraph file formats based on the output from fasta_diff.
 
 
 - [fasta_diff.py documentation](fasta_diff.py)
