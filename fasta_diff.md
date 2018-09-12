@@ -1,4 +1,4 @@
-## fasta_diff.py
+## Introduction
 
 Compares two very similar FASTA files and outputs coordinate mappings using a multi stage algorithm.
 
@@ -48,7 +48,7 @@ Old     11      19      New     11      19
 
 `fasta_diff example_file/old.fa example_file/new.fa -o match.tsv -r report.txt`
 
-*Note that fasta_diff.py can be piped with another coordinates_conversion program so that the intermediate match.tsv file isn’t saved to disk*
+*Note that fasta_diff can be piped with another coordinates_conversion program so that the intermediate match.tsv file isn’t saved to disk*
 
 ### Example progress output:
 
